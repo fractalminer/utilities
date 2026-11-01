@@ -8,16 +8,17 @@ add_line() { options="$options\n$1"; }
 options="Build Options Menu"
 add_line "----------------------------------------"
 add_line "Restore Default Configuration"
+add_line "Build All Platforms"
+add_line "Configure All Platforms"
+add_line "Build Debug & Release (gcc+clang)"
+add_line "Build Debug & Release (clang)"
+add_line "Build Debug & Release (gcc)"
+add_line "Build libc++ ALL"
 add_line "Update & Build (release)"
 add_line "Update & Build (current)"
 add_line "Update & Build Debug & Release (clang)"
 add_line "Update & Build Debug & Release (gcc+clang)"
 add_line "Update & Build All Platforms"
-add_line "Build All Platforms"
-add_line "Configure All Platforms"
-add_line "Build Debug & Release (clang)"
-add_line "Build Debug & Release (gcc)"
-add_line "Build Debug & Release (gcc+clang)"
 add_line "Build Debug Cross Section (gcc,clang w/ 2 stdlibs)"
 add_line "Build Release Cross Section (gcc,clang w/ 2 stdlibs)"
 add_line "Build/Run Tests & Game (current)"
@@ -129,6 +130,10 @@ case "$answer" in
     cmc --clang       --lld  --libstdcxx --asan;    build_and_test
     cmc --gcc=current --mold --libstdcxx --relwdeb; build_and_test
     cmc --gcc=current --mold --libstdcxx --asan;    build_and_test
+    ;;
+  "Build libc++ ALL")
+    cmc --clang --lld --libcxx --relwdeb; build_and_test
+    cmc --clang --lld --libcxx --asan;    build_and_test
     ;;
   "Build Debug Cross Section (gcc,clang w/ 2 stdlibs)")
     clear
