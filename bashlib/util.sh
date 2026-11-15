@@ -9,12 +9,12 @@ c_yellow="\033[93m"
 s_bold="\033[1m"
 s_under="\033[4m"
 
-log_stamp() { echo -e "[$(date)] ${c_green}info${c_norm} $*"; }
+log_stamp() { echo -e "[$(date)] ${c_green}inf${c_norm} $*"; }
 
-log()       { echo -e "${c_green}info${c_norm} $*"; }
-info()      { echo -e "${c_green}info${c_norm} $*"; }
-debug()     { echo -e "${c_blue}debug${c_norm} $*"; }
-warn()      { echo -e "${c_yellow}warn${c_norm} $*"; }
+log()       { echo -e "${c_green}inf${c_norm} $*"; }
+info()      { echo -e "${c_green}inf${c_norm} $*"; }
+debug()     { echo -e "${c_blue}dbg${c_norm} $*"; }
+warn()      { echo -e "${c_yellow}wrn${c_norm} $*"; }
 
 error_stamp() { echo -e "[$(date)] ${c_red}error${c_norm}: $*" >&2; }
 error()       { echo -e "${c_red}error${c_norm}: $*" >&2; }
