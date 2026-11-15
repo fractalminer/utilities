@@ -12,6 +12,7 @@ s_under="\033[4m"
 log_stamp() { echo -e "[$(date)] ${c_green}info${c_norm} $*"; }
 
 log()       { echo -e "${c_green}info${c_norm} $*"; }
+info()      { echo -e "${c_green}info${c_norm} $*"; }
 debug()     { echo -e "${c_blue}debug${c_norm} $*"; }
 warn()      { echo -e "${c_yellow}warn${c_norm} $*"; }
 
