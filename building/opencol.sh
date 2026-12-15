@@ -60,6 +60,7 @@ fi
 cmake -S "$WORKING/SDL" -B "$WORKING/SDL/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$SDL_PREFIX" \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
     -DSDL_SHARED=OFF \
     -DSDL_STATIC=ON \
     -DSDL_TEST_LIBRARY=OFF \
@@ -84,17 +85,24 @@ SDL_DIR="$(dirname "$SDL_CONFIG")"
 echo "SDL3 package found at: $SDL_DIR"
 
 # Clone OpenCol.
-if [[ ! -d "$WORKING/OpenCol" ]]; then
+if [[ ! -d "$HOME/dev/opencol" ]]; then
+    # This one is just for reading source code.
     git clone https://github.com/OpenCol/OpenCol.git \
-        "$WORKING/OpenCol"
+        "$HOME/dev/opencol"
+fi
+
+if [[ ! -d "$WORKING/opencol" ]]; then
+    # This one is for the build.
+    git clone https://github.com/OpenCol/OpenCol.git \
+        "$WORKING/opencol"
 fi
 
 # Remove compiler flag unsupported by GCC 11.
 sed -i 's/ -ftrivial-auto-var-init=zero//g' \
-    "$WORKING/OpenCol/CMakeLists.txt"
+    "$WORKING/opencol/CMakeLists.txt"
 
 # Configure OpenCol.
-cmake -S "$WORKING/OpenCol" -B "$WORKING/OpenCol/build" -G Ninja \
+cmake -S "$WORKING/opencol" -B "$WORKING/opencol/build" -G Ninja \
     -DCMAKE_MAKE_PROGRAM=/usr/bin/ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
@@ -102,11 +110,11 @@ cmake -S "$WORKING/OpenCol" -B "$WORKING/OpenCol/build" -G Ninja \
     -DOPENCOL_STATIC_SDL=ON
 
 # Build the graphical executable.
-cmake --build "$WORKING/OpenCol/build" \
+cmake --build "$WORKING/opencol/build" \
     --target opencol -j "$JOBS"
 
 # Verify the executable exists.
-EXE="$WORKING/OpenCol/build/opencol"
+EXE="$WORKING/opencol/build/opencol"
 
 if [[ ! -x "$EXE" ]]; then
     echo "ERROR: Graphical executable not found."
@@ -117,6 +125,17 @@ RUN_SH="$ROOT/run.sh"
 
 echo "$EXE --game $HOME/games/colonization/data/MPS/COLONIZE" >"$RUN_SH"
 chmod u+x "$RUN_SH"
+
+cc_json=~/dev/opencol/compile_commands.json
+cp "$ROOT/build/opencol/build/compile_commands.json" "$cc_json"
+sed -i -r 's|games/opencol/build/opencol|dev/opencol|g' "$cc_json"
+sed -i -r 's| -fno-aggressive-loop-optimizations||g' "$cc_json"
+
+dot_clangd='
+Diagnostics:
+  UnusedIncludes: None
+'
+echo "$dot_clangd" >~/dev/opencol/.clangd
 
 echo
 echo "========================================"
